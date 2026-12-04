@@ -116,9 +116,21 @@ Git을 사용하지 않는 작업의 Git 관련 필드는 “해당 없음”으
 실제 호출 전에 도구가 지원하는 식별자와 조합을 확인한다.
 표에는 <모델명> / <추론 강도> 형태로 작성되어 있다. 예: claude-opus-5-5 / high
 
+### 감독관이 claude 인 경우
+
 | 역할                     | 후보 순서: 모델 / 추론 강도                     |
 | ------------------------ | ----------------------------------------------- |
-| default                  | claude-opus-5-5 / high -> gpt-6.2-astra / high  |
+| default                  | claude-opus-5-5 / high                          |
+| spec review              | gpt-6.2-astra / xhigh → claude-opus-5-5 / high  |
+| code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / high     |
+| shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
+| Trivial mechanical edits | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
+
+### 감독관이 codex 인 경우
+
+| 역할                     | 후보 순서: 모델 / 추론 강도                     |
+| ------------------------ | ----------------------------------------------- |
+| default                  | gpt-6.2-sol / high                              |
 | spec review              | gpt-6.2-astra / xhigh → claude-opus-5-5 / high  |
 | code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / high     |
 | shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
