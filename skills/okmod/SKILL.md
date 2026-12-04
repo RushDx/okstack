@@ -130,7 +130,7 @@ Git을 사용하지 않는 작업의 Git 관련 필드는 “해당 없음”으
 
 | 역할                     | 후보 순서: 모델 / 추론 강도                     |
 | ------------------------ | ----------------------------------------------- |
-| default                  | gpt-6.2-sol / high                              |
+| default                  | gpt-6.2-sol / xhigh                             |
 | spec review              | gpt-6.2-astra / xhigh → claude-opus-5-5 / high  |
 | code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / high     |
 | shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
