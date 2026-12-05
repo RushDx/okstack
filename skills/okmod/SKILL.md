@@ -11,6 +11,7 @@ color: yellow
 # okmod
 
 사용자의 목표에 맞는 작업 방식을 선택하고 결과에 책임진다.
+필요한 것: orca, [matt-pocock's skill](https://github.com/matt-pocock)
 
 ## 공통 원칙
 
@@ -143,7 +144,7 @@ Git을 사용하지 않는 작업의 Git 관련 필드는 “해당 없음”으
 - 모든 후보를 사용할 수 없을 때 부모 모델 설정을 상속한다.
 - claude-fable-5.2 는 일반 후보 목록에 포함하지 않는다. 같은 작업을 Opus 5.5 xhigh로 두 번 수행했고 검증에 실패하면 사용자에게 Fable 5.2를 사용에 동의를 구한다.
 
-작업 에이전트를 실행 할 때는 `skill: orchestration`를 사용하여 모델/추론 강도를 설정 할 수 있다.
+작업 에이전트는 `skill: orchestration`에 따라 실행 한다.
 
 ```bash 예제
 orca orchestration worker-start --environment local --worktree current --agent codex --model gpt-6.2-sol --effort medium --spec "<작업 내용>"
