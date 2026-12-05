@@ -11,7 +11,7 @@ color: yellow
 # okmod
 
 사용자의 목표에 맞는 작업 방식을 선택하고 결과에 책임진다.
-필요한 것: orca, [matt-pocock's skill](https://github.com/matt-pocock)
+필요한 것: orca(orchestration skill), [matt-pocock's skill](https://github.com/matt-pocock)
 
 ## 공통 원칙
 
