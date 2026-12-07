@@ -13,6 +13,14 @@ color: yellow
 사용자의 목표에 맞는 작업 방식을 선택하고 결과에 책임진다.
 필요한 것: orca(orchestration skill), [matt-pocock's skill](https://github.com/matt-pocock)
 
+## orca orchestration 스킬 사용
+
+하위 에이전트(subagent, worker) 는 Skill Tool `orchestration`에 따라 실행하고 model 과 effort level 은 `서브 에이전트 선택 원칙`에 따라 지정한다.
+
+```bash 예제
+orca orchestration worker-start --environment local --worktree current --agent codex --model gpt-6.2-sol --effort medium --spec "<작업 내용>"
+```
+
 ## 공통 원칙
 
 - 모든 요청을 수행하는 과정에서 발견한 기존 결함은 사용자에게 알리고, 이슈 트래커나, 이슈 관리 명세가 있다면 해당 절차에 따라 이슈를 등록한다. 없다면 사용자의 지시에 따른다.
@@ -117,40 +125,36 @@ Git을 사용하지 않는 작업의 Git 관련 필드는 “해당 없음”으
 실제 호출 전에 도구가 지원하는 식별자와 조합을 확인한다.
 표에는 <모델명> / <추론 강도> 형태로 작성되어 있다. 예: claude-opus-5-5 / high
 
-### 감독관이 claude 인 경우
+- 역할표 이외의 역할은 별도로 지정하지 않으면 default를 따른다.
+- 후보 조합을 앞에서부터 확인한다.
+- spec review는 가능한 구현 모델과 다른 공급자 모델을 사용해서 다른 시각에서 검토하도록 한다.
+- **다른 공급자의 모델을 사용할 수 없으면 effort level 을 높여서 시도 한다.**
+- 모든 후보를 사용할 수 없을 때 부모 모델 설정을 상속한다.
+- claude-fable-5.2 는 일반 후보 목록에 포함하지 않는다. 같은 작업을 Opus 5.5 xhigh로 두 번 수행했고 검증에 실패하면 사용자에게 Fable 5.2를 사용에 동의를 구한다.
+
+### 감독관이 claude 인 경우 역할표
 
 | 역할                     | 후보 순서: 모델 / 추론 강도                     |
 | ------------------------ | ----------------------------------------------- |
 | default                  | claude-opus-5-5 / high                          |
-| coding                   | claude-opus-5-5 / high                          |
+| coding, implementation   | claude-opus-5-5 / high                          |
+| documentation            | claude-opus-5-5 / high                          |
 | spec review              | gpt-6.2-astra / xhigh → claude-opus-5-5 / high  |
 | code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / high     |
 | shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 | Trivial mechanical edits | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 
-### 감독관이 codex 인 경우
+### 감독관이 codex 인 경우 역할표
 
 | 역할                     | 후보 순서: 모델 / 추론 강도                     |
 | ------------------------ | ----------------------------------------------- |
 | default                  | gpt-6.2-sol / high                              |
-| coding                   | gpt-6.1-terra / max                             |
+| coding, implementation   | gpt-6.1-terra / max                             |
+| documentation            | gpt-6.2-sol / high                              |
 | spec review              | gpt-6.2-astra / xhigh → claude-opus-5-5 / high  |
 | code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / high     |
 | shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 | Trivial mechanical edits | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
-
-- 역할 표 이외의 역할은 별도로 지정하지 않으면 default를 따른다.
-- 후보 조합을 앞에서부터 확인한다.
-- 다른 공급자의 모델을 사용할 수 없으면 effort level 을 높여서 시도 한다.
-- spec review는 가능한 구현 모델과 다른 공급자 모델을 사용해서 다른 시각에서 검토하도록 한다.
-- 모든 후보를 사용할 수 없을 때 부모 모델 설정을 상속한다.
-- claude-fable-5.2 는 일반 후보 목록에 포함하지 않는다. 같은 작업을 Opus 5.5 xhigh로 두 번 수행했고 검증에 실패하면 사용자에게 Fable 5.2를 사용에 동의를 구한다.
-
-작업 에이전트는 `skill: orchestration`에 따라 실행 한다.
-
-```bash 예제
-orca orchestration worker-start --environment local --worktree current --agent codex --model gpt-6.2-sol --effort medium --spec "<작업 내용>"
-```
 
 ## principle: Git 작업 경로
 
