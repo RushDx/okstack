@@ -13,6 +13,24 @@ mattpocok 의 스킬을 활용해서 `요구 사항 검토` -> `계획 수립` -
 3. /chmod @구현 계획 A.md 를 구현 합니다.
 4. 검증은 구현 단계에 포함입니다.
 
+### 영향 범위 테스트 선택
+
+`skills/okmod/scripts/affected_tests.py`는 CMake·Ninja·CTest 저장소에서 기준 커밋 이후 바뀐 파일에 영향받는 CTest 항목만 골라 실행 명령을 만듭니다. 병렬 작업 중 전체 테스트를 기준 검증과 최종 통합 검증으로 줄이는 데 씁니다. Python 표준 라이브러리만 씁니다.
+
+대상 저장소를 Ninja(1.11 이상)로 빌드한 뒤, 그 저장소 안에서 실행합니다. 빌드가 작업 트리보다 오래됐으면 종료 코드 2로 끝납니다.
+
+```bash
+python3 skills/okmod/scripts/affected_tests.py --base <기준 커밋> --preset <테스트 프리셋> [--run]
+```
+
+저장소별 설정은 `<저장소>/.okmod/affected-tests.json`에 둡니다. `full`·`none`은 기본 규칙에 더할 glob 목록이고(`**`, `*`, `?`만 지원), `wrapper`는 출력 명령 앞에 붙일 실행기입니다.
+
+```json
+{ "wrapper": "scripts/build-limited.sh", "none": ["deploy/**"] }
+```
+
+시험은 `python3 -m unittest discover -s tests/okmod`로 실행합니다.
+
 ## 주의 사항
 
 C++, Rust 같이 build 가 필요한 프로젝트에서 병렬 빌드 시 자칫 잘못하면 시스템이 멈출 수 있습니다.(WSL은 데몬이 뻗음) 게다가 더 큰 문제는 대부분 그런 상황이 오면 실행 중인 빌드가 어마어마하게 느려진다는 것입니다.
