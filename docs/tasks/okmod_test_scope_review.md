@@ -2,7 +2,7 @@
 
 - 대상
   - okstack `skills/okmod/scripts/affected_tests.py`, `tests/okmod/test_affected_tests.py`, `skills/okmod/SKILL.md`, `README.md`, `scripts/install-okmod.sh`. 기준 `175483d`, 반영 커밋 `560aca2`, `2970bf8`, `ddddddc`.
-  - Nexus `.okmod/affected-tests.json`, `docs/instructions/CPP_STANDARDS.md`. 기준 `373a3b0f`, 반영 커밋 `69d2990e`, `481442a3`.
+  - Nexus `.okmod/affected-tests.json`, `docs/instructions/CPP_STANDARDS.md`. 기준 `373a3b0f`, 반영 커밋 `69d2990e`, `481442a3`. Nexus는 okmod를 강제하지 않으므로 `CPP_STANDARDS.md` 변경은 `69d927c5`에서 되돌렸다(2번 항목의 Nexus 문구 포함).
 - 목적: 병렬 위임 작업에서 전체 테스트가 작업자, 병합, 최종 검증마다 반복되던 것을 줄인다. 작업 3개 기준 약 8회에서 기준 검증과 최종 통합 검증 2회로 줄인다(추론함). 작업자와 병합 단계는 `affected_tests.py`가 빌드 그래프로 고른 영향 범위만 실행한다.
 - 리뷰: 명세 검토(gpt-6.2-astra, xhigh) 12건, 표준 검토(gpt-6.2-sol, high) 8건. 두 검토 모두 미커밋 작업 트리의 고정 diff를 대상으로 했다.
 
