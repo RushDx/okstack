@@ -11,21 +11,21 @@ color: yellow
 # okmod
 
 사용자의 목표에 맞는 작업 방식을 선택하고 결과에 책임진다.
-필요한 것: orca(orchestration skill), [matt-pocock's skill](https://github.com/matt-pocock)
+스킬 목록에 있는지 확인 할 것: orchestration(Orca Skill), [mattpocock-skills](https://github.com/matt-pocock)
 
 ## 파일 안내
 
 이 파일은 감독관이 항상 따르는 내용이다. 나머지는 아래 시점에 읽는다.
 
-| 파일                                                                 | 읽는 시점                                       |
-| -------------------------------------------------------------------- | ----------------------------------------------- |
-| [verification-scope.md](./verification-scope.md)                    | 테스트 범위를 정하거나 테스트를 실행하기 전     |
-| [supervisor/planning.md](./supervisor/planning.md)                   | 요청 분류가 계획·명세일 때                      |
-| [supervisor/delegation.md](./supervisor/delegation.md)               | 경로 선택에서 위임 구현을 골랐을 때             |
-| [supervisor/integration.md](./supervisor/integration.md)             | 위임 구현에서 첫 작업 결과를 병합하기 전        |
-| [roles/worker.md](./roles/worker.md)                                 | 작업 에이전트에게 위임할 때 spec에 넣음         |
-| [roles/reviewer.md](./roles/reviewer.md)                             | 검토 에이전트에게 위임할 때 spec에 넣음         |
-| [roles/integration-tester.md](./roles/integration-tester.md)         | 통합 테스트 에이전트에게 위임할 때 spec에 넣음  |
+| 파일                                                         | 읽는 시점                                      |
+| ------------------------------------------------------------ | ---------------------------------------------- |
+| [verification-scope.md](./verification-scope.md)             | 테스트 범위를 정하거나 테스트를 실행하기 전    |
+| [supervisor/planning.md](./supervisor/planning.md)           | 요청 분류가 계획·명세일 때                     |
+| [supervisor/delegation.md](./supervisor/delegation.md)       | 경로 선택에서 위임 구현을 골랐을 때            |
+| [supervisor/integration.md](./supervisor/integration.md)     | 위임 구현에서 첫 작업 결과를 병합하기 전       |
+| [roles/worker.md](./roles/worker.md)                         | 작업 에이전트에게 위임할 때 spec에 넣음        |
+| [roles/reviewer.md](./roles/reviewer.md)                     | 검토 에이전트에게 위임할 때 spec에 넣음        |
+| [roles/integration-tester.md](./roles/integration-tester.md) | 통합 테스트 에이전트에게 위임할 때 spec에 넣음 |
 
 ## orca orchestration 스킬 사용
 
