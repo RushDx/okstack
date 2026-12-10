@@ -9,7 +9,8 @@ CMake + Ninja(1.11 이상) + CTest 저장소에서 동작하며 표준 라이브
   python3 affected_tests.py --base <rev> --build-dir <dir> [옵션]   (라벨 필터 없음)
 
 변경 파일마다 다음 순서로 판정한다.
-  1. full 규칙에 맞으면 전체
+  1. full 규칙에 맞으면 전체. 단 CMake 파일(CMakeLists.txt, *.cmake)의 주석·공백·줄바꿈만 바뀌었거나
+     JSON 파일(*.json)의 값이 같으면(서식만 바뀜) 영향 없음
   2. CTest 항목의 입력에 있으면 그 항목
      - 명령 인자가 가리키는 빌드 산출물: ninja 입력과 헤더 의존
      - 명령 인자가 가리키는 저장소 파일: 그 파일과, JS 스크립트면 상대 경로 import 를 따라간 파일
@@ -134,6 +135,101 @@ def load_rules(source_dir: Path, config: str | None) -> Rules:
     )
 
 
+# ---------------------------------------------------------------- 의미 비교
+
+CMAKE_UNCHANGED = "CMake 주석·공백·줄바꿈만 바뀜"
+JSON_UNCHANGED = "JSON 값 같음(서식만 바뀜)"
+_BRACKET_OPEN = re.compile(r"\[(=*)\[")
+_CMAKE_BREAK = frozenset(' \t\r\n()#"')
+
+
+def cmake_tokens(text: str) -> list[str] | None:
+    """cmake-language(7) 기준으로 주석을 지우고 공백을 정규화한 토큰열. 문법이 깨졌으면 None.
+
+    따옴표·대괄호 인자는 원문 그대로 둔다(그 안의 줄바꿈은 인자 값이다). 그 밖의 공백·줄바꿈·주석
+    연속은 구분자 " " 하나로 줄이고, 괄호 바로 안팎의 구분자는 지운다. 공백 없이 붙은 인자(`a"b"`)는
+    구분자가 없어 띄운 것과 구별된다. 그래서 주석·들여쓰기·줄 나눔만 다르면 같은 토큰열이 된다.
+    명령 사이 줄바꿈을 지워 CMake 문법이 깨지는 변경도 같다고 보지만, 그런 변경은 구성 단계에서 실패한다.
+    """
+    tokens: list[str] = []
+    separated = False  # 직전 토큰 뒤에 구분자가 있었는지
+    i, n = 0, len(text)
+
+    def emit(token: str) -> None:
+        nonlocal separated
+        if separated and tokens and tokens[-1] != "(" and token not in ("(", ")"):
+            tokens.append(" ")
+        separated = False
+        tokens.append(token)
+
+    def bracket_end(start: int, equals: str) -> int | None:
+        close = text.find("]" + equals + "]", start)
+        return None if close < 0 else close + len(equals) + 2
+
+    while i < n:
+        c = text[i]
+        if c in " \t\r\n":
+            j = i
+            while j < n and text[j] in " \t\r\n":
+                j += 1
+            separated = True
+            i = j
+        elif c == "#":
+            bracket = _BRACKET_OPEN.match(text, i + 1)
+            if bracket:
+                end = bracket_end(bracket.end(), bracket.group(1))
+                if end is None:
+                    return None
+                separated = True
+                i = end
+            else:
+                end = text.find("\n", i)
+                i = n if end < 0 else end
+                separated = True
+        elif c == '"':
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == "\\" else 1
+            if j >= n:
+                return None
+            emit(text[i : j + 1])
+            i = j + 1
+        elif c in "()":
+            emit(c)
+            i += 1
+        else:
+            bracket = _BRACKET_OPEN.match(text, i)
+            if bracket:
+                end = bracket_end(bracket.end(), bracket.group(1))
+                if end is None:
+                    return None
+                emit(text[i:end])
+                i = end
+                continue
+            j = i
+            while j < n and text[j] not in _CMAKE_BREAK:
+                j += 2 if text[j] == "\\" else 1
+            emit(text[i:j])
+            i = j
+    return tokens
+
+
+def unchanged_meaning(path: str, old: str | None, new: str | None) -> str | None:
+    """두 내용의 의미가 같으면 그 이유를, 다르거나 판단할 수 없으면 None 을 돌려준다."""
+    if old is None or new is None:
+        return None
+    name = Path(path).name
+    if name == "CMakeLists.txt" or name.endswith(".cmake"):
+        old_tokens = cmake_tokens(old)
+        return CMAKE_UNCHANGED if old_tokens is not None and old_tokens == cmake_tokens(new) else None
+    if name.endswith(".json"):
+        try:
+            return JSON_UNCHANGED if json.loads(old) == json.loads(new) else None
+        except json.JSONDecodeError:
+            return None
+    return None
+
+
 # ---------------------------------------------------------------- 판정
 
 
@@ -166,13 +262,22 @@ class Result:
 
 
 def classify(
-    changed: list[str], entries: list[Entry], rules: Rules, build_graph: frozenset[str]
+    changed: list[str],
+    entries: list[Entry],
+    rules: Rules,
+    build_graph: frozenset[str],
+    unchanged_meaning: dict[str, str] | None = None,
 ) -> Result:
+    """unchanged_meaning: 내용의 의미가 기준과 같은 변경 파일 → 그 이유."""
+    unchanged_meaning = unchanged_meaning or {}
     decisions = []
     for path in changed:
         pattern = Rules.first_match(rules.full, path)
         if pattern:
-            decisions.append(Decision(path, "full", f"full 규칙 {pattern}"))
+            if path in unchanged_meaning:
+                decisions.append(Decision(path, "none", unchanged_meaning[path]))
+            else:
+                decisions.append(Decision(path, "full", f"full 규칙 {pattern}"))
             continue
         hits = tuple(sorted(e.name for e in entries if path in e.inputs))
         if hits:
@@ -336,6 +441,22 @@ def changed_files(source_dir: Path, base: str) -> list[str]:
     diff = run(["git", "diff", "--name-only", "--no-renames", "-z", base, "--"], source_dir).stdout
     untracked = run(["git", "ls-files", "--others", "--exclude-standard", "-z"], source_dir).stdout
     return sorted({p for p in diff.split("\0") + untracked.split("\0") if p})
+
+
+def unchanged_full_files(source_dir: Path, base: str, changed: list[str], rules: Rules) -> dict[str, str]:
+    """full 규칙에 맞는 변경 파일 가운데 의미가 기준 커밋과 같은 파일 → 이유."""
+    found = {}
+    for path in changed:
+        if not Rules.first_match(rules.full, path):
+            continue
+        shown = subprocess.run(["git", "show", f"{base}:{path}"], cwd=source_dir, capture_output=True)
+        old = shown.stdout.decode("utf-8", "surrogateescape") if shown.returncode == 0 else None
+        current = source_dir / path
+        new = current.read_bytes().decode("utf-8", "surrogateescape") if current.is_file() else None
+        reason = unchanged_meaning(path, old, new)
+        if reason:
+            found[path] = reason
+    return found
 
 
 def _inside(path: str, directory: Path) -> bool:
@@ -591,7 +712,9 @@ def main(argv: list[str] | None = None) -> int:
         entries, ninja_targets = build_entries(read_ctest_tests(target.build_dir), graph, source_dir, target)
         graph.ensure_up_to_date(ninja_targets)
         build_graph = repo_paths(graph.closure("all") or (), source_dir, target.build_dir)
-        result = classify(changed, entries, rules, build_graph)
+        result = classify(
+            changed, entries, rules, build_graph, unchanged_full_files(source_dir, args.base, changed, rules)
+        )
     except UsageError as error:
         print(f"affected_tests: {error}", file=sys.stderr)
         return 2
