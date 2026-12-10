@@ -4,7 +4,9 @@
 
 ## okmod
 
-[mattpocock](https://github.com/mattpocock/skills) 스킬이 미리 설치되어 있어야 합니다.
+Orca 와 함께 작업 할 때 요청의 역할 별로 임무를 수행하는 절차를 정의 합니다.
+
+Orca 의 ochestration skill 과 [mattpocock](https://github.com/mattpocock/skills) 스킬이 미리 설치되어 있어야 합니다.
 
 mattpocok 의 스킬을 활용해서 `요구 사항 검토` -> `계획 수립` -> `구현` -> `검증` 각 단계에서 반복적으로 요청하는 지침을 담고 있습니다. 각 단계를 통째로 맡기지 말고 각 단계를 아래와 같이 실행하세요.
 
