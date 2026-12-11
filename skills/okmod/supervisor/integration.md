@@ -9,7 +9,7 @@
    원인을 확인하지 못한 필수 검증 실패는 합격으로 처리하지 않는다.
 3. 통합 워크트리가 깨끗한지 확인하고 직전 HEAD를 기록한다.
 4. 검토한 결과 커밋을 `git merge --no-ff --no-commit`으로 병합한다.
-5. 병합 결과에서 빌드와 병합 단계의 영향 범위 테스트를 실행한다([verification-scope.md](../verification-scope.md)).
+5. 병합 결과에서 빌드와 병합 단계의 영향 범위 테스트를 실행한다([verification-scope.md](./verification-scope.md)).
    통과하면 병합 커밋을 만든다.
    테스트 산출물을 임의로 병합 커밋에 포함하지 않는다.
    커밋 과정에서 소스가 달라졌다면 해당 검증을 다시 수행한다.
@@ -28,7 +28,7 @@
 1. 모든 작업을 통합한 뒤 통합 HEAD를 검증 대상으로 고정한다.
 2. 감독관이 그 커밋을 Detached HEAD로 체크아웃한 검증 워크트리를 만든다.
 3. 새로운 통합 테스트 에이전트에게 전체 통합 검증을 맡긴다([roles/integration-tester.md](../roles/integration-tester.md)).
-   기준 검증 이후 전체 테스트는 [verification-scope.md](../verification-scope.md)의 예외를 빼면 이 실행에서만 한다.
+   기준 검증 이후 전체 테스트는 [verification-scope.md](./verification-scope.md)의 예외를 빼면 이 실행에서만 한다.
    구현자에게 자기 변경의 최종 통합 검증을 맡기지 않는다.
 4. 실패하면 해당 통합 커밋에서 새 수정 작업을 배정한다.
    수정 결과를 다시 통합하고 새로운 검증자로 전체 검증을 반복한다.
