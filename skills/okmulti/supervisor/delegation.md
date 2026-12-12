@@ -104,22 +104,22 @@ Git을 사용하지 않는 작업의 Git 관련 필드는 “해당 없음”으
 | default                  | claude-opus-5-5 / high                          |
 | coding, implementation   | claude-opus-5-5 / high                          |
 | documentation            | claude-opus-5-5 / high                          |
-| spec review              | gpt-6.2-astra / xhigh → claude-opus-5-5 / high  |
-| code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / high     |
+| spec review              | gpt-6.3-astra / xhigh → claude-opus-5-5 / high  |
+| code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / medium   |
 | shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 | Trivial mechanical edits | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 
 ### 감독관이 codex 인 경우 역할표
 
-| 역할                     | 후보 순서: 모델 / 추론 강도                     |
-| ------------------------ | ----------------------------------------------- |
-| default                  | gpt-6.2-sol / high                              |
-| coding, implementation   | gpt-6.1-terra / max                             |
-| documentation            | gpt-6.2-sol / high                              |
-| spec review              | gpt-6.2-astra / xhigh → claude-opus-5-5 / high  |
-| code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / high     |
-| shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
-| Trivial mechanical edits | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
+| 역할                     | 후보 순서: 모델 / 추론 강도                    |
+| ------------------------ | ---------------------------------------------- |
+| default                  | gpt-6.2-sol / high                             |
+| coding, implementation   | gpt-6.1-terra / max                            |
+| documentation            | gpt-6.2-sol / high                             |
+| spec review              | claude-opus-5-5 / high → gpt-6.3-astra / xhigh |
+| code standard review     | claude-opus-5-5 / medium → gpt-6.2-sol / high  |
+| shell execution          | gpt-6.2-sol / medium                           |
+| Trivial mechanical edits | gpt-6.2-sol / medium                           |
 
 ## 명명 규칙
 
