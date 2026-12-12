@@ -3,6 +3,8 @@
 # Python 실행 산출물(__pycache__, *.pyc, *.pyo)은 복사하지 않는다.
 set -euo pipefail
 
+trap 'rc=$?; echo "[$(date "+%F %T %Z")] 작업 종료 (exit=$rc)"' EXIT
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$ROOT/skills/okmod"
 
