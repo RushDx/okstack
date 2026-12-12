@@ -1,18 +1,27 @@
 # okstack
 
-지금은 okmod 뿐입니다.
+[mattpocock](https://github.com/mattpocock/skills) 스킬을 활용해 작업 절차를 정의 합니다.
+
+okmod / okmulti
 
 ## okmod
 
+사용자 요청을 분류해서 정해놓은 절차에 따라 작업을 수행합니다.
+
+## okmulti
+
+`Orca 의 ochestration skill 스킬이 미리 설치되어 있어야 합니다.`
+
+okmod 의 확장입니다. 병렬 실행을 하기 위한 절차를 담고 있습니다. okmod 에 비해 훨씬 복잡합니다.
 Orca 와 함께 작업 할 때 요청의 역할 별로 임무를 수행하는 절차를 정의 합니다.
 
-Orca 의 ochestration skill 과 [mattpocock](https://github.com/mattpocock/skills) 스킬이 미리 설치되어 있어야 합니다.
+## 공통
 
 mattpocok 의 스킬을 활용해서 `요구 사항 검토` -> `계획 수립` -> `구현` -> `검증` 각 단계에서 반복적으로 요청하는 지침을 담고 있습니다. 각 단계를 통째로 맡기지 말고 각 단계를 아래와 같이 실행하세요.
 
-1. /chmod 주제A 를 검토해주세요.
-2. /chmod 검토된 내용을 바탕으로 구현 계획을 작성해주세요.
-3. /chmod @구현 계획 A.md 를 구현 합니다.
+1. /okmod 주제A 를 검토해주세요.
+2. /okmod 검토된 내용을 바탕으로 구현 계획을 작성해주세요.
+3. /okmod @구현 계획 A.md 를 구현 합니다.
 4. 검증은 구현 단계에 포함입니다.
 
 ### 영향 범위 테스트 선택
