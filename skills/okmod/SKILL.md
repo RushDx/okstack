@@ -22,7 +22,25 @@ disable-model-invocation: true
 
 ## 요청 분류
 
-- 검토·확인: -> `검토 절차`: [review.md](./supervisor/review.md)를 따른다.
-- 구현·수정: -> `구현 절차`: [implementation.md](./supervisor/implementation.md)를 따른다.
-- 계획·명세: -> `계획 수립 절차`: [planning.md](./supervisor/planning.md)를 따른다.
-- 기타 및 복합 요청: -> `검토 절차`를 먼저 수행하고, 그 결과를 바탕으로 구현·수정·계획·명세를 진행한다.
+- 검토·확인: -> `검토 절차`를 따른다.
+- 계획·명세: -> `계획 수립 절차`를 따른다.
+- 구현·수정: -> `구현 절차`를 따른다.
+- 기타 및 복합 요청: -> `검토 절차` -> `계획 수립 절차` -> `구현 절차` 순으로 진행한다.
+
+## `검토 절차`
+
+1. `mattpocock-skills:domain-modeling`을 호출해 정보를 수집한다
+   - 검토 대상의 원본을 수정하지 않는다.
+   - 수집된 정보로 부터 수정 방향, 근거, 영향을 보고한다.
+2. 결정 사항이 남아 있으면 `mattpocock-skills:grilling`을 호출한다.
+   - 질문에는 현재 상황, 선택지, 선택에 따른 차이, 권장안과 그 이유를 제공한다.
+   - 당신이 코드나 문서, 또는 실행해서 확인/검증 가능한 것은 사용자에게 질문하지 않는다.
+
+## `계획 수립 절차`
+
+1. `mattpocock-skills:to-spec`을 호출해 검토한 내용의 명세 또는 계획을 작성한다.
+2. `mattpocock-skills:to-tickets`를 호출해 `to-spec`에서 작성한 명세 또는 계획을 쪼개어 이슈 트래커에 등록한다.
+
+## `구현 절차`
+
+1. `mattpocock-skills:to-implement`을 호출해 구현을 수행한다.
