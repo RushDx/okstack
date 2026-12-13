@@ -38,12 +38,12 @@ disable-model-invocation: true
 
 ## `계획 수립 절차`
 
-1. `mattpocock-skills:to-spec`을 호출해 검토한 내용의 명세 또는 계획을 작성한다.
-2. `mattpocock-skills:to-tickets`를 호출해 `to-spec`에서 작성한 명세 또는 계획을 쪼개어 이슈 트래커에 등록한다.
+1. [to-spec](./import/to-spec.md)을 읽고 검토한 내용의 명세 또는 계획을 작성한다.
+2. [to-tickets](./import/to-tickets.md)를 읽고 `to-spec`에서 작성한 명세 또는 계획을 쪼개어 이슈 트래커에 등록한다.
 
 ## `구현 절차`
 
-1. `mattpocock-skills:implement`을 호출해 구현을 수행한다.
+1. [to-implement](./import/implement.md)을 읽고 구현을 수행한다.
    - 구현 진행 중 하나의 단위가 끝나면 간단한 요약을 보고한다.
    - 예를 들어 빌드 -> 오류 -> 수정 -> 빌드 -> 성공 -> 테스트 시작 이면, 테스트 시작 전에 빌드 단계에서의 있었던 일을 간단하게 보고 한다.
    - 구현 중 미결정 항목을 발견하면, `mattpocock-skills:grilling`을 호출해 질문한다.
