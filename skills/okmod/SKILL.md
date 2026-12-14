@@ -62,7 +62,7 @@ disable-model-invocation: true
 - 모든 후보를 사용할 수 없을 때 부모 모델 설정을 상속한다.
 - claude-fable-5-2 는 일반 후보 목록에 포함하지 않는다.
 
-### 감독관이 claude 인 경우 역할표
+### 진행자가 claude 인 경우 역할표
 
 | 역할                     | 후보 순서: 모델 / 추론 강도                     |
 | ------------------------ | ----------------------------------------------- |
@@ -74,7 +74,7 @@ disable-model-invocation: true
 | shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 | Trivial mechanical edits | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 
-### 감독관이 codex 인 경우 역할표
+### 진행자가 codex 인 경우 역할표
 
 | 역할                     | 후보 순서: 모델 / 추론 강도                   |
 | ------------------------ | --------------------------------------------- |
