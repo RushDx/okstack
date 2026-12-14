@@ -47,3 +47,41 @@ disable-model-invocation: true
    - 구현 진행 중 하나의 단위가 끝나면 간단한 요약을 보고한다.
    - 예를 들어 빌드 -> 오류 -> 수정 -> 빌드 -> 성공 -> 테스트 시작 이면, 테스트 시작 전에 빌드 단계에서의 있었던 일을 간단하게 보고 한다.
    - 구현 중 미결정 항목을 발견하면, `mattpocock-skills:grilling`을 호출해 질문한다.
+   - 리뷰는 가능하면 다른 공급자의 모델로 진행하며 하단 의 `하위 에이전트 선택`을 따른다.
+   - 리뷰의 지적 사항 중에 실제 운영코드에 사용되지 않은 너무 이론적인 엣지 케이스는 수정하지 않는다.
+
+## `하위 에이전트 선택`
+
+모델과 추론 강도는 별도 값으로 취급한다.
+실제 호출 전에 도구가 지원하는 식별자와 조합을 확인한다.
+표에는 <모델명> / <추론 강도> 형태로 작성되어 있다. 예: claude-opus-5-5 / high
+
+- 역할표 이외의 역할은 별도로 지정하지 않으면 default를 따른다.
+- 후보 조합을 앞에서부터 확인한다.
+- spec review는 가능한 구현 모델과 다른 공급자 모델을 사용해서 다른 시각에서 검토하도록 한다.
+- 모든 후보를 사용할 수 없을 때 부모 모델 설정을 상속한다.
+- claude-fable-5-2 는 일반 후보 목록에 포함하지 않는다.
+
+### 감독관이 claude 인 경우 역할표
+
+| 역할                     | 후보 순서: 모델 / 추론 강도                     |
+| ------------------------ | ----------------------------------------------- |
+| default                  | claude-opus-5-5 / high                          |
+| coding, implementation   | claude-opus-5-5 / high                          |
+| documentation            | claude-opus-5-5 / high                          |
+| spec review              | gpt-6.3-astra / high → claude-opus-5-5 / high   |
+| code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / medium   |
+| shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
+| Trivial mechanical edits | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
+
+### 감독관이 codex 인 경우 역할표
+
+| 역할                     | 후보 순서: 모델 / 추론 강도                   |
+| ------------------------ | --------------------------------------------- |
+| default                  | gpt-6.3-astra / medium                        |
+| coding, implementation   | gpt-6.3-astra / medium                        |
+| documentation            | gpt-6.3-astra / medium                        |
+| spec review              | claude-opus-5-5 / high → gpt-6.3-astra / high |
+| code standard review     | claude-opus-5-5 / medium → gpt-6.2-sol / high |
+| shell execution          | gpt-6.2-sol / medium                          |
+| Trivial mechanical edits | gpt-6.2-sol / medium                          |
