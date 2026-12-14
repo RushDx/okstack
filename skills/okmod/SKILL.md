@@ -86,3 +86,13 @@ disable-model-invocation: true
 | code standard review     | claude-opus-5-5 / medium → gpt-6.2-sol / high |
 | shell execution          | gpt-6.2-sol / medium                          |
 | Trivial mechanical edits | gpt-6.2-sol / medium                          |
+
+## 하위 에이전트 실행
+
+`orchestration` 스킬을 사용 할 수 있으면 model 과 effort level 을 지정해서 하위 에이전트를 실행한다.
+
+아래는 예제에서 `ORCA`는 `orchestration` 스킬이 정하는 실행 파일로 바꿔 씁니다. Linux에서 Orca 터미널 밖이면 bare `orca`는 화면 낭독기를 실행합니다.
+
+```bash
+ORCA orchestration worker-start --environment local --worktree current --agent codex --model gpt-6.2-sol --effort medium --spec "<작업 내용>"
+```
