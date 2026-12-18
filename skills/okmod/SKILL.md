@@ -72,22 +72,22 @@ disable-model-invocation: true
 | default                  | claude-opus-5-5 / high                          |
 | coding, implementation   | claude-opus-5-5 / high                          |
 | documentation            | claude-opus-5-5 / high                          |
-| spec review              | gpt-6.3-astra / high → claude-opus-5-5 / high   |
-| code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / medium   |
+| spec review              | gpt-6.3-astra / medium → claude-opus-5-5 / high |
+| code standard review     | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 | shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 | Trivial mechanical edits | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 
 ### 진행자가 codex 인 경우 역할표
 
-| 역할                     | 후보 순서: 모델 / 추론 강도                   |
-| ------------------------ | --------------------------------------------- |
-| default                  | gpt-6.3-astra / medium                        |
-| coding, implementation   | gpt-6.3-astra / medium                        |
-| documentation            | gpt-6.3-astra / medium                        |
-| spec review              | claude-opus-5-5 / high → gpt-6.3-astra / high |
-| code standard review     | claude-opus-5-5 / medium → gpt-6.2-sol / high |
-| shell execution          | gpt-6.2-sol / medium                          |
-| Trivial mechanical edits | gpt-6.2-sol / medium                          |
+| 역할                     | 후보 순서: 모델 / 추론 강도                     |
+| ------------------------ | ----------------------------------------------- |
+| default                  | gpt-6.3-astra / medium                          |
+| coding, implementation   | gpt-6.3-astra / medium                          |
+| documentation            | gpt-6.3-astra / medium                          |
+| spec review              | claude-opus-5-5 / high → gpt-6.3-astra / medium |
+| code standard review     | claude-opus-5-5 / medium → gpt-6.2-sol / medium |
+| shell execution          | gpt-6.2-sol / medium                            |
+| Trivial mechanical edits | gpt-6.2-sol / medium                            |
 
 ## 하위 에이전트 실행
 
