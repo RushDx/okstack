@@ -73,7 +73,7 @@ disable-model-invocation: true
 | coding, implementation   | claude-opus-5-5 / high                          |
 | documentation            | claude-opus-5-5 / high                          |
 | spec review              | gpt-6.3-astra / medium → claude-opus-5-5 / high |
-| code standard review     | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
+| code standard review     | gpt-6.2-sol / high → claude-opus-5-5 / high     |
 | shell execution          | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 | Trivial mechanical edits | gpt-6.2-sol / medium → claude-opus-5-5 / medium |
 
@@ -85,7 +85,7 @@ disable-model-invocation: true
 | coding, implementation   | gpt-6.3-astra / medium                          |
 | documentation            | gpt-6.3-astra / medium                          |
 | spec review              | claude-opus-5-5 / high → gpt-6.3-astra / medium |
-| code standard review     | claude-opus-5-5 / medium → gpt-6.2-sol / medium |
+| code standard review     | claude-opus-5-5 / medium → gpt-6.2-sol / high   |
 | shell execution          | gpt-6.2-sol / medium                            |
 | Trivial mechanical edits | gpt-6.2-sol / medium                            |
 
