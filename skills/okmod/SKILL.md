@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 # okmod
 
-스킬 목록에 있는지 확인 할 것: [mattpocock-skills](https://github.com/matt-pocock)
+스킬 목록에 있는지 확인 할 것: [mattpocock-skills](https://github.com/mattpocock/skills/tree/main)
 
 ## 공통 원칙
 
