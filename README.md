@@ -38,15 +38,13 @@ codex plugin marketplace upgrade okstack
 codex plugin add okstack@okstack
 ```
 
-### 로컬 설치 (개발용)
+### 로컬 시험 (개발용)
 
-푸시하지 않은 내용을 시험할 때 씁니다. 저장소의 스킬을 `~/.claude/skills`와 `~/.codex/skills`로 복사하고, 예전 `okmod`는 삭제합니다.
+푸시하지 않은 내용은 저장소 루트에서 다음과 같이 실행해 설치 없이 시험할 수 있습니다. (Claude Code)
 
 ```bash
-scripts/install-okstack.sh
+claude --plugin-dir ./skills/okstack
 ```
-
-마켓플레이스 설치와 함께 쓰면 같은 플러그인이 중복되므로 한 가지 방식만 쓰세요.
 
 ## 스킬
 
