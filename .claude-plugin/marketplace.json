@@ -1,0 +1,15 @@
+{
+  "name": "okstack",
+  "description": "요청의 검토·계획·구현·이슈 처리 절차를 담은 스킬 모음",
+  "owner": {
+    "name": "RushDx",
+    "url": "https://github.com/RushDx"
+  },
+  "plugins": [
+    {
+      "name": "okstack",
+      "source": "./skills/okstack",
+      "description": "요청의 검토·계획·구현·이슈 처리 절차를 담은 스킬 모음"
+    }
+  ]
+}
