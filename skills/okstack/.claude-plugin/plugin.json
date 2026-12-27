@@ -1,6 +1,6 @@
 {
   "name": "okstack",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "요청의 검토·계획·구현·이슈 처리 절차를 담은 스킬 모음",
   "author": {
     "name": "RushDx",
